@@ -1,0 +1,8 @@
+Package: com.bawag.keysystem
+Name: BawaKeySystem
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Key System for IPA
+Maintainer: BawaG
+Author: BawaG
+Section: Tweaks
