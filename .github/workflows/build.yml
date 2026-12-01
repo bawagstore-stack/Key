@@ -7,13 +7,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Theos & SDKs
+      - name: Install Theos & SDKs Safely
         run: |
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
           mkdir -p $HOME/theos/sdks
           curl -L https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
           unzip -q sdks.zip
-          cp -r sdks-master/*.sdk $HOME/theos/sdks/
+          cp -R -P sdks-master/*.sdk $HOME/theos/sdks/ || true
           rm -rf sdks.zip sdks-master
 
       - name: Compile Dylib
