@@ -13,7 +13,8 @@ jobs:
           mkdir -p $HOME/theos/sdks
           curl -L https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
           unzip -q sdks.zip
-          cp -R -P sdks-master/*.sdk $HOME/theos/sdks/ || true
+          sudo cp -R sdks-master/*.sdk $HOME/theos/sdks/
+          sudo chown -R $USER:staff $HOME/theos/sdks/
           rm -rf sdks.zip sdks-master
 
       - name: Compile Dylib
